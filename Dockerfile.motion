@@ -1,0 +1,14 @@
+FROM ros:jazzy-ros-base-noble@sha256:c7f97b40c5f31c00622bad14535a1fda6cc4d650f3c4c1b21e898cb68e68f75c
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libegl1 libgl1 python3-pil.imagetk python3-tk python3-venv \
+       ros-jazzy-rmw-zenoh-cpp \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv --system-site-packages /opt/motion-venv \
+    && /opt/motion-venv/bin/pip install --no-cache-dir \
+       'mujoco==3.5.0'
+
+ENV PATH="/opt/motion-venv/bin:$PATH"
+WORKDIR /opt/k1-motion
+COPY k1_teleop/ ./k1_teleop/

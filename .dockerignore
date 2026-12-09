@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!Dockerfile.motion
+!k1_teleop/
+!k1_teleop/*.py
+!tools/
+!tools/check_ipad_topics.py

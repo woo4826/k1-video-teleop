@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera-conditioned arm control for K1</title>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+  html:has(#theme-light:checked) { color-scheme: light; }
+  html:has(#theme-dark:checked) { color-scheme: dark; }
+  body { margin: 0; color: light-dark(#172634,#eef4fb); background: light-dark(#eef2f5,#0a1117); }
+  main { max-width: 1160px; margin: 0 auto; padding: clamp(10px,3vw,30px); }
+  figure { margin: 0; }
+  .plate { overflow-x: auto; background: light-dark(#fff,#111920); border: 1px solid light-dark(#bccad5,#344352); }
+  img { display: block; width: 100%; height: auto; }
+  figure:has(#actual-size:checked) img { width: max(100%,1160px); }
+  figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .8rem; font-size: .875rem; }
+  fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: .2rem; font-weight: 600; }
+  a { color: light-dark(#205571,#98d8f5); }
+  :focus-visible { outline: 2px solid light-dark(#2273c6,#9acaff); outline-offset: 2px; }
+  @media print {
+    main { max-width: none; padding: 0; }
+    figcaption { display: none; }
+    .plate { border: 0; overflow: visible; }
+    figure:has(#actual-size:checked) img { width: 100%; }
+  }
+</style>
+<main>
+  <figure aria-label="Camera-conditioned arm control for K1">
+    <div class="plate" tabindex="0">
+      <img src="video-to-motion.svg" alt="iPad arm poses traverse UDP and same-stamp ROS 2 batches to bounded IK and K1 MuJoCo. A separate TCP preview branch displays JPEG images and simulated joint state.">
+    </div>
+    <figcaption>
+      <fieldset>
+        <legend>Appearance</legend>
+        <label><input type="radio" name="theme" id="theme-system" checked> System</label>
+        <label><input type="radio" name="theme" id="theme-light"> Light</label>
+        <label><input type="radio" name="theme" id="theme-dark"> Dark</label>
+      </fieldset>
+      <label><input type="checkbox" id="actual-size"> Actual size</label>
+      <a href="video-to-motion.svg">Open SVG</a>
+      <a href="architecture.pdf">Print PDF</a>
+    </figcaption>
+  </figure>
+</main>
+</html>

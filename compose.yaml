@@ -1,0 +1,9 @@
+services:
+  receiver:
+    build: .
+    environment:
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-42}"
+      RMW_IMPLEMENTATION: rmw_zenoh_cpp
+    ports:
+      - "${ROS_LAN_IP:?set ROS_LAN_IP in .env}:${ZENOH_PORT:-7447}:7447/tcp"
+    command: ["ros2", "run", "rmw_zenoh_cpp", "rmw_zenohd"]

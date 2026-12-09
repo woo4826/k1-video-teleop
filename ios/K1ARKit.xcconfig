@@ -1,0 +1,17 @@
+PRODUCT_NAME = K1ARKit
+PRODUCT_BUNDLE_IDENTIFIER = dev.k1teleop.arkit
+CODE_SIGN_STYLE = Automatic
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_NSCameraUsageDescription = Capture arm motion with the rear camera.
+INFOPLIST_KEY_NSLocalNetworkUsageDescription = Send arm joint poses to your Ubuntu receiver on the local network.
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+TARGETED_DEVICE_FAMILY = 1,2
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+SWIFT_VERSION = 5.0
+CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 0.1.0
+ALWAYS_SEARCH_USER_PATHS = NO
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+#include? "K1ARKit.local.xcconfig"

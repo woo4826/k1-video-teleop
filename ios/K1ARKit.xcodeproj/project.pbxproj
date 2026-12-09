@@ -1,0 +1,174 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B000000000000000000001 /* ArmPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B000000000000000000003 /* ArmPacket.swift */; };
+		A1B000000000000000000002 /* K1ARKitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B000000000000000000004 /* K1ARKitApp.swift */; };
+		A1B000000000000000000013 /* UpperBodyDepth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B000000000000000000014 /* UpperBodyDepth.swift */; };
+		A1B000000000000000000015 /* PreviewStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B000000000000000000016 /* PreviewStream.swift */; };
+		A1B000000000000000000017 /* ArmDepthRecovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B000000000000000000018 /* ArmDepthRecovery.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B000000000000000000003 /* ArmPacket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmPacket.swift; sourceTree = "<group>"; };
+		A1B000000000000000000004 /* K1ARKitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = K1ARKitApp.swift; sourceTree = "<group>"; };
+		A1B000000000000000000005 /* K1ARKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = K1ARKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B000000000000000000011 /* K1ARKit.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = K1ARKit.xcconfig; sourceTree = SOURCE_ROOT; };
+		A1B000000000000000000014 /* UpperBodyDepth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpperBodyDepth.swift; sourceTree = "<group>"; };
+		A1B000000000000000000016 /* PreviewStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewStream.swift; sourceTree = "<group>"; };
+		A1B000000000000000000018 /* ArmDepthRecovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmDepthRecovery.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		A1B000000000000000000006 = {
+			isa = PBXGroup;
+			children = (
+				A1B000000000000000000007 /* K1ARKit */,
+				A1B000000000000000000008 /* Products */,
+				A1B000000000000000000011 /* K1ARKit.xcconfig */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B000000000000000000007 /* K1ARKit */ = {
+			isa = PBXGroup;
+			children = (
+				A1B000000000000000000003 /* ArmPacket.swift */,
+				A1B000000000000000000004 /* K1ARKitApp.swift */,
+				A1B000000000000000000014 /* UpperBodyDepth.swift */,
+				A1B000000000000000000016 /* PreviewStream.swift */,
+				A1B000000000000000000018 /* ArmDepthRecovery.swift */,
+			);
+			path = K1ARKit;
+			sourceTree = "<group>";
+		};
+		A1B000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B000000000000000000005 /* K1ARKit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B00000000000000000000A /* K1ARKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B00000000000000000000C /* Build configuration list for PBXNativeTarget "K1ARKit" */;
+			buildPhases = (
+				A1B000000000000000000009 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = K1ARKit;
+			productName = K1ARKit;
+			productReference = A1B000000000000000000005 /* K1ARKit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B00000000000000000000B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2660;
+			};
+			buildConfigurationList = A1B00000000000000000000D /* Build configuration list for PBXProject "K1ARKit" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B000000000000000000006;
+			productRefGroup = A1B000000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B00000000000000000000A /* K1ARKit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B000000000000000000001 /* ArmPacket.swift in Sources */,
+				A1B000000000000000000002 /* K1ARKitApp.swift in Sources */,
+				A1B000000000000000000013 /* UpperBodyDepth.swift in Sources */,
+				A1B000000000000000000015 /* PreviewStream.swift in Sources */,
+				A1B000000000000000000017 /* ArmDepthRecovery.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1B00000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B000000000000000000011 /* K1ARKit.xcconfig */;
+			buildSettings = {
+
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B00000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		A1B000000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		A1B000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1B000000000000000000011 /* K1ARKit.xcconfig */;
+			buildSettings = {
+
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B00000000000000000000C /* Build configuration list for PBXNativeTarget "K1ARKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B00000000000000000000E /* Debug */,
+				A1B000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A1B00000000000000000000D /* Build configuration list for PBXProject "K1ARKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B00000000000000000000F /* Debug */,
+				A1B000000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B00000000000000000000B /* Project object */;
+}

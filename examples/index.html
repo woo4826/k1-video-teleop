@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>K1 Video Teleop · Demos and architecture</title>
+<style>
+:root { color-scheme:light dark; --bg:#f1f5f8; --ink:#142b40; --muted:#3c5467; --card:#fff; --border:#b8cad5; --link:#156989; }
+@media(prefers-color-scheme:dark) {
+  :root { --bg:#101b28; --ink:#eff6fb; --muted:#acc0d1; --card:#172636; --border:#3e586e; --link:#81d9ee; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+main { max-width:1240px; margin:auto; padding:clamp(18px,4vw,56px); }
+h1 { font-size:clamp(2rem,5vw,3.1rem); line-height:1.12; margin:0 0 .45rem; }
+h2 { font-size:1.35rem; margin:2.1rem 0 .7rem; }
+p { color:var(--muted); }
+a { color:var(--link); text-underline-offset:.2em; }
+figure { padding:0; margin:0; }
+img, video { display:block; width:100%; height:auto; }
+video { aspect-ratio:5/2; background:#101b27; }
+.grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,258px),1fr)); }
+.media { background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.media a { display:block; padding:10px 14px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="screen-only">
+    <h1>K1 Video Teleop</h1>
+    <p>Three synthetic K1 Rev.2 demos show single-arm tracking and recovery after tracking loss.</p>
+    <h2>Synthetic regressions</h2>
+    <div class="grid">
+      <figure class="media">
+        <video controls playsinline preload="metadata" poster="poster.webp" aria-label="Left arm simulation"><source src="left-only.mp4" type="video/mp4"></video>
+        <figcaption><a href="left-only.mp4">Left arm</a></figcaption>
+      </figure>
+      <figure class="media">
+        <video controls playsinline preload="metadata" aria-label="Right arm simulation"><source src="right-only.mp4" type="video/mp4"></video>
+        <figcaption><a href="right-only.mp4">Right arm</a></figcaption>
+      </figure>
+      <figure class="media">
+        <video controls playsinline preload="metadata" aria-label="Both arms, tracking loss and recovery"><source src="both-and-recovery.mp4" type="video/mp4"></video>
+        <figcaption><a href="both-and-recovery.mp4">Both arms and tracking recovery</a></figcaption>
+      </figure>
+    </div>
+    <p><a href="../docs/architecture.html">System architecture</a></p>
+  </section>
+</main>
+</body>
+</html>
