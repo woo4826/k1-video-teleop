@@ -2,12 +2,40 @@
 
 Follow a person’s arms with a simulated ROBOTIS K1 Rev.2. An iPad tracks the arm joints, and an Ubuntu ROS 2 bridge retargets the motion in fixed-base MuJoCo.
 
+[Demo](#demo) · [Architecture](#architecture) · [Quick start](#quick-start) · [Verification](#verification)
+
+## Demo
+
+**Real iPad capture.** The left pane shows a recorded arm movement with the tracked joints overlaid. The right pane shows the simulated K1 during that capture. The clip has facial pixelation and no audio.
+
+[Open the demo video](examples/ipad-capture/arm-tracking-demo.mp4)
+
+[Download the iPad demo MP4](https://raw.githubusercontent.com/woo4826/k1-video-teleop/main/examples/ipad-capture/arm-tracking-demo.mp4)
+
+### Synthetic replay examples
+
+These clips cover one arm at a time and what happens when tracking drops out.
+
+| Scenario | What to watch for | Video |
+| --- | --- | --- |
+| Left arm only | The left arm follows while the right arm holds | [Left-arm replay](examples/left-only.mp4) |
+| Right arm only | The right arm follows while the left arm holds | [Right-arm replay](examples/right-only.mp4) |
+| Two arms, tracking loss, recovery | Both arms hold their last targets through the gap and resume on valid input | [Tracking recovery replay](examples/both-and-recovery.mp4) |
+
+[Offline viewer for the synthetic examples](examples/index.html)
+
+## Architecture
+
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="examples/poster.webp">
-  <img src="examples/preview.webp" alt="A synthetic left-arm target and the simulated K1 arm following it in MuJoCo." width="700">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.svg">
+  <img src="docs/architecture-light.svg" alt="iPad joints travel over UDP to Ubuntu, through same-stamp ROS 2 pose batches, and into bounded IK for fixed-base K1 MuJoCo. A separate TCP branch carries JPEGs to the preview panel.">
 </picture>
 
-**Synthetic left-arm tracking.** The fixed-base K1 follows a generated left-arm target while the right arm holds its position. [Watch demo](examples/left-only.mp4) · [System architecture](docs/architecture.md)
+1. **Capture.** The iPad records shoulders, elbows, and wrists with ARKit or Vision with LiDAR depth, then sends joint packets to Ubuntu.
+2. **Retarget.** The ROS 2 adapter labels each arm's three joints with the same stamp. The controller uses upper-arm and forearm directions to solve bounded K1 joint targets.
+3. **Hold and recover.** An arm holds its last target while its joints are missing. If the tracking anchor changes, the adapter waits for both shoulders to recalibrate.
+
+The optional JPEG preview runs on a separate TCP path. [Full architecture](docs/architecture.md) · [Printable diagram](docs/architecture.pdf)
 
 ## Quick start
 
@@ -34,16 +62,6 @@ Open `ios/K1ARKit.xcodeproj` in Xcode. Select the K1ARKit scheme, your signing t
 - Set `UBUNTU_IP` and `IPAD_IP`, then run `bash tools/k1_motion.sh live` before starting capture in the app. The optional desktop panel receives JPEG previews on TCP 8211.
 - Run `bash tools/k1_motion.sh snapshot RUN_DIRECTORY`, then pass its output to `replay` for the deterministic simulator or `replay-ros` for the ROS 2 path. [Usage and output guide](docs/runbook.md)
 
-## Recorded demos
-
-| Scenario | Observed motion in MuJoCo | Replay media |
-|---|---|---|
-| Synthetic left arm only | The requested wrist moves while the opposite arm stays near its initial position | [Video](examples/left-only.mp4) |
-| Synthetic right arm only | The requested wrist moves while the opposite arm stays near its initial position | [Video](examples/right-only.mp4) |
-| Synthetic both arms → loss → recovery | Both arms follow the fixture, hold prior targets during the tracking gap, and resume on valid input | [Video](examples/both-and-recovery.mp4) |
-
-[Offline demo viewer](examples/index.html)
-
 ## Verification
 
 The isolated Ubuntu smoke matched **1,800/1,800** updates in a 60-second window on the UDP → ROS 2 → MuJoCo path. The full smoke reported zero unmatched applications, joint-limit violations or applications during closed gates. It does not measure camera-to-display latency. [Validation and failure cases](docs/validation.md)
@@ -54,8 +72,8 @@ The isolated Ubuntu smoke matched **1,800/1,800** updates in a 60-second window 
 ios/                 Swift capture app and network packet definitions
 k1_teleop/           UDP receiver, ROS 2 bridge, IK and MuJoCo execution
 tools/               Launch, snapshot, replay and render
-examples/            Synthetic regression media
+examples/            Pixelated iPad demo and synthetic regression media
 docs/                Architecture, usage and evaluation
 ```
 
-[Architecture and figure](docs/architecture.md) · [Improvement guide](docs/improvement.md) · [Third-party notices](THIRD_PARTY.md)
+[Improvement guide](docs/improvement.md) · [Third-party notices](THIRD_PARTY.md)
