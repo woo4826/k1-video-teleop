@@ -8,7 +8,7 @@ Follow a person’s arms with a simulated ROBOTIS K1 Rev.2. An iPad tracks the a
 
 **Real iPad capture.** The left pane shows a recorded arm movement with the tracked joints overlaid. The right pane shows the simulated K1 during that capture. The clip has facial pixelation and no audio.
 
-[Open the demo video](examples/ipad-capture/arm-tracking-demo.mp4)
+https://github.com/user-attachments/assets/579027e4-ef03-4b65-9259-2199704fe49a
 
 [Download the iPad demo MP4](https://raw.githubusercontent.com/woo4826/k1-video-teleop/main/examples/ipad-capture/arm-tracking-demo.mp4)
 
